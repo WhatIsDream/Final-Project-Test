@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: steamerbasket
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: steamerbasket
+  displayName: Steamer Basket
+  category: 2
+  difficulty: 0
+  explanation: Kitchenware is not accepted in the recycling or organics carts. Donate it if it still works.
+  modelPrefab: {fileID: 982954140773286634, guid: 5330b4b22a41c114a8d75fce34648e19, type: 3}
+  placeholderShape: 0
+  size: {x: 0.26, y: 0.26, z: 0.26}
+  placeholderColor: {r: 0.28, g: 0.28, b: 0.3, a: 1}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: cookingspoon
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: cookingspoon
+  displayName: Cooking Spoon
+  category: 2
+  difficulty: 0
+  explanation: Kitchen utensils are not accepted in the recycling or organics carts. Donate usable ones.
+  modelPrefab: {fileID: 5408880465715029553, guid: 32cd6c501e278c84daa22cbf1fbe331a, type: 3}
+  placeholderShape: 0
+  size: {x: 0.28, y: 0.28, z: 0.28}
+  placeholderColor: {r: 0.28, g: 0.28, b: 0.3, a: 1}

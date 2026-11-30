@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: fishbones
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: fishbones
+  displayName: Fish Bones
+  category: 1
+  difficulty: 0
+  explanation: Minneapolis organics accepts all food, including meat, fish and bones.
+  modelPrefab: {fileID: 7819912332968105929, guid: 0a8785291c258d24d97930b8374350af, type: 3}
+  placeholderShape: 0
+  size: {x: 0.24, y: 0.24, z: 0.24}
+  placeholderColor: {r: 0.18, g: 0.62, b: 0.31, a: 1}

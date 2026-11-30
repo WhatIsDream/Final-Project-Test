@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: paper
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: paper
+  displayName: Paper
+  category: 0
+  difficulty: 0
+  explanation: Clean office, school and mail paper is recyclable.
+  modelPrefab: {fileID: 5827332026901289017, guid: 219365b0f6549f746ac094794288af6d, type: 3}
+  placeholderShape: 0
+  size: {x: 0.28, y: 0.28, z: 0.28}
+  placeholderColor: {r: 0.12, g: 0.39, b: 0.78, a: 1}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: cardboardbox
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: cardboardbox
+  displayName: Cardboard Box
+  category: 0
+  difficulty: 0
+  explanation: Clean cardboard is recyclable. Flatten boxes before putting them in the cart.
+  modelPrefab: {fileID: 2823143826507920624, guid: 1ffc9874e0a24ea43bf86ecfffd6d181, type: 3}
+  placeholderShape: 0
+  size: {x: 0.3, y: 0.3, z: 0.3}
+  placeholderColor: {r: 0.12, g: 0.39, b: 0.78, a: 1}

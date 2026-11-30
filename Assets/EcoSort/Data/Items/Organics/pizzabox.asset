@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: pizzabox
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: pizzabox
+  displayName: Pizza Box
+  category: 1
+  difficulty: 0
+  explanation: Pizza boxes from delivery are food-soiled paper, so Minneapolis takes them in organics, not recycling.
+  modelPrefab: {fileID: 6064024884560487163, guid: e84d0796117eed74e8d3d08aa962c16a, type: 3}
+  placeholderShape: 0
+  size: {x: 0.36, y: 0.36, z: 0.36}
+  placeholderColor: {r: 0.18, g: 0.62, b: 0.31, a: 1}

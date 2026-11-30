@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: lemon
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: lemon
+  displayName: Lemon
+  category: 1
+  difficulty: 0
+  explanation: Fruit scraps and peels go in the green organics cart.
+  modelPrefab: {fileID: 2784089563097347920, guid: 18eabc40026ceb147a3ffab8a9e852a1, type: 3}
+  placeholderShape: 0
+  size: {x: 0.08, y: 0.08, z: 0.08}
+  placeholderColor: {r: 0.18, g: 0.62, b: 0.31, a: 1}

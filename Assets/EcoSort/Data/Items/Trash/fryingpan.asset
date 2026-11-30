@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: fryingpan
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: fryingpan
+  displayName: Frying Pan
+  category: 2
+  difficulty: 0
+  explanation: Pots and pans are not accepted in the recycling cart. Donate them or take them to a scrap-metal drop-off.
+  modelPrefab: {fileID: 2329808808719320536, guid: 6ce0a272ea3f48b4dbb51e8f944de78f, type: 3}
+  placeholderShape: 0
+  size: {x: 0.42, y: 0.42, z: 0.42}
+  placeholderColor: {r: 0.28, g: 0.28, b: 0.3, a: 1}

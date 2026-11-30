@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f713138ce03089448eff91d4309e900, type: 3}
+  m_Name: usedtissue
+  m_EditorClassIdentifier: Assembly-CSharp::EcoSort.WasteItemData
+  itemId: usedtissue
+  displayName: Used Tissue
+  category: 1
+  difficulty: 0
+  explanation: Tissues, napkins and paper towels go in organics. The recycling cart does not accept them.
+  modelPrefab: {fileID: 6872246949260823981, guid: 67835b8e39899d8469852fb05a81367d, type: 3}
+  placeholderShape: 0
+  size: {x: 0.12, y: 0.12, z: 0.12}
+  placeholderColor: {r: 0.18, g: 0.62, b: 0.31, a: 1}
