@@ -36,7 +36,8 @@ namespace EcoSort.EditorTools
         static readonly Vector2 ChallengeTableSize = new Vector2(3.2f, 1.2f); // width (x), depth (z)
         const float ChallengeTableCenterZ = 1.2f;                            // player starts at z = -0.2
         const float ChallengeBinGap = 1.5f;                                  // distance from the table's far edge to the bins
-        const float ChallengeBinSpacing = 1.2f;                              // distance between neighbouring bins
+        const float ChallengeBinGapBetween = 0.3f;                           // free space between neighbouring bins
+        // Bin size for Stage 3: Assets/EcoSort/Data/EcoSortSettings > Challenge Bin Size
 
         // ---- Stage 2 layout
         const int GalleryColumns = 3;          // pedestals per row in each zone
@@ -112,6 +113,37 @@ namespace EcoSort.EditorTools
                       "If items are missing, run EcoSort > Diagnose Items in 02_Gallery.");
             EditorSceneManager.OpenScene(paths[0]);
             Debug.Log("[EcoSort] Built 3 stage scenes and added them to the build scene list. Opened 01_Classroom.");
+        }
+
+        /// <summary>Rebuilds only 03_Challenge, leaving the hand-edited classroom and gallery untouched.</summary>
+        [MenuItem("EcoSort/3  Rebuild Stage 3 Only (overwrites 03_Challenge)", priority = 3)]
+        public static void BuildChallengeOnly()
+        {
+            if (!CheckPrerequisites(showDialog: true)) return;
+            var database = AssetDatabase.LoadAssetAtPath<WasteItemDatabase>(DatabasePath);
+            if (database == null || database.items.Count(i => i != null) == 0)
+            {
+                EditorUtility.DisplayDialog("EcoSort", "The item database is empty. Run EcoSort > 1  Import Item Models first.", "OK");
+                return;
+            }
+            EnsureTeleportLayer();
+            if (!EditorUtility.DisplayDialog("EcoSort",
+                    "This rebuilds ONLY 03_Challenge (Stage 3). Changes made by hand in that scene are lost.\n" +
+                    "01_Classroom and 02_Gallery are not touched.\n\nContinue?", "Rebuild Stage 3", "Cancel"))
+                return;
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+            settings = EcoSortItemImporter.LoadOrCreateSettings();
+            EnsureFolder(SceneDir);
+            EnsureFolder(MaterialDir);
+            missingTypeWarned.Clear();
+
+            string path = BuildChallenge();
+            var scenes = EditorBuildSettings.scenes.ToList();
+            if (!scenes.Any(sc => sc.path == path)) scenes.Add(new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
+            AssetDatabase.SaveAssets();
+            Debug.Log("[EcoSort] Rebuilt 03_Challenge with bins of size " + settings.challengeBinSize + " m.");
         }
 
         /// <summary>
@@ -524,17 +556,19 @@ namespace EcoSort.EditorTools
             }
 
             // Three working bins in front of the table
-            float binZ = ChallengeTableCenterZ + halfD + ChallengeBinGap;
-            Bin(gameRoot, new Vector3(-ChallengeBinSpacing, 0f, binZ), Vector3.forward, WasteCategory.Recycling, true, 1f);
-            Bin(gameRoot, new Vector3(0f, 0f, binZ), Vector3.forward, WasteCategory.Organics, true, 1f);
-            Bin(gameRoot, new Vector3(ChallengeBinSpacing, 0f, binZ), Vector3.forward, WasteCategory.Trash, true, 1f);
+            Vector3 binSize = settings != null ? settings.challengeBinSize : new Vector3(1.0f, 0.85f, 0.9f);
+            float binSpacing = binSize.x + ChallengeBinGapBetween;
+            float binZ = ChallengeTableCenterZ + halfD + ChallengeBinGap + binSize.z / 2f;
+            Bin(gameRoot, new Vector3(-binSpacing, 0f, binZ), Vector3.forward, WasteCategory.Recycling, true, 1f, binSize);
+            Bin(gameRoot, new Vector3(0f, 0f, binZ), Vector3.forward, WasteCategory.Organics, true, 1f, binSize);
+            Bin(gameRoot, new Vector3(binSpacing, 0f, binZ), Vector3.forward, WasteCategory.Trash, true, 1f, binSize);
 
             // Scoreboard with results screen, status lamps and sound
             var game = gameRoot.gameObject.AddComponent<ChallengeGame>();
             game.itemsPerRound = perRound;
             game.pool = pool;
             game.slots = slots;
-            BuildScoreboard(gameRoot, game, new Vector3(0f, 1.95f, binZ + 1.3f), Vector3.forward);
+            BuildScoreboard(gameRoot, game, new Vector3(0f, 1.95f, binZ + binSize.z / 2f + 0.9f), Vector3.forward);
 
             // Quick sort: point + A to select, point at a bin + A to send it there
             var sorter = gameRoot.gameObject.AddComponent<QuickSorter>();
@@ -682,9 +716,9 @@ namespace EcoSort.EditorTools
         /// Functional bins get a trigger that checks the item, a rim that flashes green/red and a sound.
         /// </summary>
         static GameObject Bin(Transform parent, Vector3 bottomCenter, Vector3 viewDir, WasteCategory category,
-            bool functional, float scale)
+            bool functional, float scale, Vector3? sizeOverride = null)
         {
-            Vector3 size = (settings != null ? settings.binSize : new Vector3(0.6f, 0.8f, 0.6f)) * scale;
+            Vector3 size = (sizeOverride ?? (settings != null ? settings.binSize : new Vector3(0.6f, 0.8f, 0.6f))) * scale;
             float w = size.x, h = size.y, d = size.z;
             const float t = 0.03f;
             var material = Mat($"Bin_{category}", WasteCategoryInfo.Tint(category));

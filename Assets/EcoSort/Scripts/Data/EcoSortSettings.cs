@@ -20,6 +20,9 @@ namespace EcoSort
         [Tooltip("Size of every bin in metres (width, height, depth). Models are scaled to fit.")]
         public Vector3 binSize = new Vector3(0.6f, 0.8f, 0.6f);
 
+        [Tooltip("Size of the three working bins in Stage 3 (metres). Wider openings make large items such as pizza easier to sort.")]
+        public Vector3 challengeBinSize = new Vector3(1.0f, 0.85f, 0.9f);
+
         [Header("Stage 3")]
         [Tooltip("How many items are drawn from the database for each round.")]
         public int itemsPerRound = 10;
