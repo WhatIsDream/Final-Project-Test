@@ -1722,7 +1722,9 @@
           },
           {
             "name": "CanvasGroup",
-            "scenes": [],
+            "scenes": [
+              "Assets/EcoSort/Scenes/02_Gallery.unity"
+            ],
             "dependencyType": 0,
             "icon": null
           },
@@ -1926,6 +1928,14 @@
       {
         "name": "Video",
         "dependencies": [
+          {
+            "name": "VideoClip",
+            "scenes": [
+              "Assets/EcoSort/Scenes/01_Classroom.unity"
+            ],
+            "dependencyType": 0,
+            "icon": null
+          },
           {
             "name": "VideoPlayer",
             "scenes": [
